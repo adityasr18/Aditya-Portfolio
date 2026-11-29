@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Singh Rathore — Portfolio</title>
+<meta name="description" content="Aditya Singh Rathore — first-year B.Tech CS student at Newton School of Technology, Pune. Front-end development and browser testing: 10 open-source fixes with Playwright tests, plus interactive explainers of how LLMs work.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23141413'/><path d='M8 17l5 5 11-11' stroke='%233FB950' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>
+// WHAT THIS DOES: Prevents theme flash by applying saved theme before paint
+(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();
+</script>
+<style>:root{--bg:#141413;--surface:#1C1C1A;--border:#2E2D2A;--text:#ECE8E1;--muted:#A39E93;--pass:#3FB950;--pass-soft:rgba(63,185,80,.12);--fail:#E5534B;--fail-soft:rgba(229,83,75,.12);--serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}[data-theme="light"]{--bg:#F6F4EF;--surface:#FFFFFF;--border:#DDD8CE;--text:#1C1B19;--muted:#5E5A52;--pass:#1A7F37;--pass-soft:rgba(26,127,55,.10);--fail:#B42318;--fail-soft:rgba(180,35,24,.10)}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;font-size:1rem;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(circle,var(--border) 1px,transparent 1px);background-size:24px 24px}.skip-link{position:absolute;top:-100%;left:1rem;background:var(--pass);color:#000;padding:.5rem 1rem;border-radius:4px;font-family:var(--mono);font-size:.85rem;z-index:1000;text-decoration:none}.skip-link:focus{top:.5rem}:focus-visible{outline:2px solid var(--pass);outline-offset:3px}#scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--pass);transform-origin:left;transform:scaleX(0);z-index:200}.site-header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 1.5rem}.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;height:56px}.brand{font-family:var(--mono);font-size:.95rem;color:var(--pass);text-decoration:none;flex-shrink:0}#site-nav{display:flex;gap:.25rem;margin-left:auto}#site-nav a{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-decoration:none;padding:.35rem .6rem;border-radius:4px;transition:color .15s}#site-nav a:hover,#site-nav a[aria-current="true"]{color:var(--text)}.header-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}.header-btn{background:none;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:.75rem;padding:.3rem .6rem;border-radius:4px;cursor:pointer}.header-btn:hover{color:var(--text);border-color:var(--muted)}#menu-toggle{display:none}.content{max-width:1100px;margin:0 auto;padding:0 1.5rem}.section-label{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em;margin-bottom:.75rem;display:block}section{scroll-margin-top:72px}section+section{margin-top:120px}#about,#skills,#contributions,#projects,#education,#contact{content-visibility:auto}h2{font-family:var(--serif);font-size:2rem;font-weight:400;margin-bottom:1.25rem;color:var(--text)}p{max-width:68ch}.hero{padding-top:80px;padding-bottom:80px}.hero-grid{display:grid;grid-template-columns:1fr 400px;gap:3rem;align-items:start}.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.5rem);font-weight:400;line-height:1.1;margin-bottom:.75rem;position:relative}.hero-subtitle{font-size:1rem;color:var(--text);margin-bottom:.75rem}.hero-desc{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}.hero-stats{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;display:flex;gap:1.25rem;flex-wrap:wrap}.hero-stats span{color:var(--text)}.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}.btn-primary{background:var(--pass);color:#000;border:none;font-family:var(--mono);font-size:.85rem;padding:.6rem 1.2rem;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}.btn-primary:hover{opacity:.9}.btn-secondary{background:none;border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:.85rem;padding:.6rem 1.2rem;border-radius:6px;cursor:pointer}.btn-secondary:hover{border-color:var(--muted)}.hero-terminal{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.25rem;font-family:var(--mono);font-size:.82rem;line-height:1.8}.hero-terminal .prompt{color:var(--pass)}.term-fail{color:var(--fail)}.term-pass{color:var(--pass)}.hero-terminal.is-animating .term-line{opacity:0}.hero-terminal.is-animating .term-line.visible{opacity:1;transition:opacity .3s}.cursor-blink{display:inline-block;width:8px;height:1em;background:var(--pass);vertical-align:text-bottom;animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}.about-text{color:var(--text);font-size:1rem;margin-bottom:1rem}.about-now{font-family:var(--mono);font-size:.82rem;color:var(--muted)}.skill-group{margin-bottom:1.5rem}.skill-group-label{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}.skill-tag{font-family:var(--mono);font-size:.78rem;color:var(--text);border:1px solid var(--border);padding:.25rem .6rem;border-radius:4px;text-decoration:none;position:relative;transition:border-color .15s}.skill-tag:hover,.skill-tag:focus-visible{border-color:var(--pass)}.skill-tag::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.7rem;padding:.2rem .5rem;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.skill-tag:hover::after,.skill-tag:focus-visible::after{opacity:1}.contrib-intro{margin-bottom:.5rem}.contrib-link{color:var(--pass);text-decoration:none;font-family:var(--mono);font-size:.85rem}.contrib-link:hover{text-decoration:underline}.contrib-note{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;max-width:68ch}.contrib-controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}.filter-chips{display:flex;gap:.4rem;flex-wrap:wrap}.filter-chip{font-family:var(--mono);font-size:.75rem;background:none;border:1px solid var(--border);color:var(--muted);padding:.25rem .6rem;border-radius:4px;cursor:pointer}.filter-chip:hover{border-color:var(--muted)}.filter-chip[aria-pressed="true"]{background:var(--pass-soft);border-color:var(--pass);color:var(--pass)}.filter-count{font-family:var(--mono);font-size:.75rem;color:var(--muted)}.btn-run-tests{background:var(--pass-soft);color:var(--pass);border:1px solid var(--pass);font-family:var(--mono);font-size:.78rem;padding:.35rem .8rem;border-radius:4px;cursor:pointer;margin-left:auto}.btn-run-tests:hover{background:var(--pass);color:#000}.test-list{list-style:none;margin-bottom:1.5rem}.test-row{border:1px solid var(--border);border-radius:6px;margin-bottom:.5rem;transition:border-color .15s}.test-row:hover,.test-row:focus-within{border-color:var(--pass)}.test-row summary{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;cursor:pointer;list-style:none;font-size:.88rem;flex-wrap:wrap}.test-row summary::-webkit-details-marker{display:none}.test-row summary::before{display:none}.chevron{display:inline-block;font-size:.7rem;color:var(--muted);transition:transform .2s;flex-shrink:0}.test-row[open] .chevron{transform:rotate(90deg)}.pass-pill{font-family:var(--mono);font-size:.7rem;background:var(--pass-soft);color:var(--pass);padding:.15rem .4rem;border-radius:3px;flex-shrink:0}.task-id{font-family:var(--mono);font-size:.78rem;color:var(--muted);flex-shrink:0}.task-title{color:var(--text);flex:1;min-width:120px}.task-project{color:var(--muted);font-size:.82rem;flex-shrink:0}.bar-track{width:120px;height:6px;background:var(--surface);border-radius:3px;overflow:hidden;position:relative;flex-shrink:0}.bar-fail,.bar-pass{position:absolute;top:0;left:0;height:100%;border-radius:3px}.bar-fail{background:var(--fail);width:0;z-index:1}.bar-pass{background:var(--pass);width:0;z-index:2}.bar-track.animated .bar-fail{width:var(--before);transition:width .35s ease-out}.bar-track.animated .bar-pass{width:var(--after);transition:width .35s ease-out .35s}.task-score{font-family:var(--mono);font-size:.78rem;color:var(--muted);flex-shrink:0;min-width:90px;text-align:right}.test-body{padding:0 1rem 1rem;border-top:1px solid var(--border);margin-top:-.25rem}.test-body-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:1rem;margin-bottom:.3rem}.test-body p{font-size:.88rem;color:var(--text)}.test-body-links{display:flex;gap:1rem;margin-top:.3rem}.test-body-links a{font-family:var(--mono);font-size:.78rem;color:var(--pass);text-decoration:none}.test-body-links a:hover{text-decoration:underline}.xss-demo{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1rem;margin-top:.75rem}.xss-demo label{font-family:var(--mono);font-size:.78rem;color:var(--muted);display:block;margin-bottom:.3rem}.xss-input{font-family:var(--mono);font-size:.82rem;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.4rem .6rem;border-radius:4px;width:100%;max-width:400px}.xss-output{font-family:var(--mono);font-size:.82rem;color:var(--text);margin-top:.5rem}.xss-caption{font-size:.78rem;color:var(--muted);margin-top:.5rem;font-style:italic}.contrib-summary{font-family:var(--mono);font-size:.88rem;color:var(--muted)}.contrib-summary .highlight{color:var(--pass)}.bug-badge-t010{display:none;font-family:var(--mono);font-size:.72rem;background:var(--fail-soft);color:var(--fail);padding:.2rem .5rem;border-radius:3px;margin-left:.75rem;vertical-align:middle}.project-card{border:1px solid var(--border);border-radius:6px;padding:2rem;margin-bottom:1.5rem;position:relative;transition:border-color .15s}.project-card:hover,.project-card:focus-within{border-color:var(--pass)}.project-label{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.04em;margin-bottom:.5rem}.project-status{position:absolute;top:2rem;right:2rem;font-family:var(--mono);font-size:.75rem;color:var(--pass)}.project-name{font-family:var(--serif);font-size:1.5rem;font-weight:400;margin-bottom:.25rem}.project-date{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:1.25rem}.project-body{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem}.project-block-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}.project-block p{font-size:.88rem;color:var(--text)}.tech-pills{display:flex;flex-wrap:wrap;gap:.3rem}.tech-pill{font-family:var(--mono);font-size:.72rem;border:1px solid var(--border);padding:.15rem .5rem;border-radius:3px;color:var(--muted)}.project-links{display:flex;gap:1rem;flex-wrap:wrap}.project-links a{font-family:var(--mono);font-size:.82rem;color:var(--pass);text-decoration:none}.project-links a:hover{text-decoration:underline}.timeline{border-left:1px solid var(--border);padding-left:1.5rem;margin-left:.5rem}.timeline-item{position:relative;margin-bottom:2rem}.timeline-item::before{content:'';position:absolute;left:-1.85rem;top:.4rem;width:10px;height:10px;border-radius:50%;background:var(--pass);border:2px solid var(--bg)}.timeline-title{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:.2rem}.timeline-meta{font-family:var(--mono);font-size:.78rem;color:var(--muted)}.achievement-item{margin-top:2rem}.achievement-title{font-size:1rem;margin-bottom:.2rem}.verify-link{font-family:var(--mono);font-size:.78rem;color:var(--pass);text-decoration:none}.verify-link:hover{text-decoration:underline}.contact-line{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}.contact-email{font-family:var(--serif);font-size:1.5rem;color:var(--text);text-decoration:none;display:inline-block;margin-bottom:.3rem}.contact-email:hover{color:var(--pass)}.btn-copy{font-family:var(--mono);font-size:.75rem;background:none;border:1px solid var(--border);color:var(--muted);padding:.2rem .5rem;border-radius:4px;cursor:pointer;margin-left:.5rem;vertical-align:middle}.btn-copy:hover{border-color:var(--muted);color:var(--text)}.copy-status{font-family:var(--mono);font-size:.75rem;color:var(--pass);margin-left:.5rem}.social-row{border:1px solid var(--border);border-radius:6px;margin-bottom:.5rem;max-width:400px}.social-row a{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;color:var(--text);text-decoration:none;font-family:var(--mono);font-size:.88rem}.social-row a:hover{color:var(--pass)}.social-arrow{color:var(--muted)}footer{margin-top:120px;border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:left}.footer-inner{max-width:1100px;margin:0 auto}.footer-main{font-size:.9rem;color:var(--muted);margin-bottom:.5rem}.footer-meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.btn-terminal{font-family:var(--mono);font-size:.75rem;background:none;border:1px solid var(--border);color:var(--muted);padding:.2rem .6rem;border-radius:4px;cursor:pointer}.btn-terminal:hover{border-color:var(--muted);color:var(--text)}.link-grow{position:relative;text-decoration:none}.link-grow::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s}.link-grow:hover::after,.link-grow:focus-visible::after{transform:scaleX(1)}.bug-label{display:none;position:absolute;top:-1.5rem;left:0;font-family:var(--mono);font-size:.65rem;color:var(--fail);background:var(--fail-soft);padding:.15rem .4rem;border-radius:3px;text-decoration:none;white-space:nowrap;z-index:10}.bug-label.fixed{color:var(--pass);background:var(--pass-soft)}.bug-mode.bug-a *:focus-visible{outline:none !important}.bug-mode.bug-a #bug-toggle:focus-visible,.bug-mode.bug-a #bug-bar button:focus-visible,.bug-mode.bug-a .skip-link:focus-visible{outline:2px solid var(--pass) !important;outline-offset:3px !important}.bug-mode.bug-b .hero h1::before{content:attr(data-text);position:absolute;top:8px;left:8px;opacity:.35;z-index:-1;pointer-events:none;color:var(--text);font:inherit}.bug-mode.bug-c .test-row-t003 summary{color:#ccc}[data-theme="light"] .bug-mode.bug-c .test-row-t003 summary{color:#ddd}.bug-mode.bug-d .bug-badge-t010{display:inline}.bug-mode .bug-label{display:block}#bug-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:.6rem 1.5rem;z-index:150;font-family:var(--mono);font-size:.82rem;color:var(--muted);align-items:center;gap:.75rem}#bug-bar.visible{display:flex}#bug-bar button{font-family:var(--mono);font-size:.78rem;padding:.3rem .7rem;border-radius:4px;cursor:pointer}.bug-bar-fix{background:var(--pass-soft);color:var(--pass);border:1px solid var(--pass)}.bug-bar-fix:hover{background:var(--pass);color:#000}.bug-bar-exit{background:none;color:var(--muted);border:1px solid var(--border)}.bug-bar-exit:hover{border-color:var(--muted);color:var(--text)}#bug-bar-status{flex:1}dialog#lab-terminal{background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);max-width:640px;width:90vw;max-height:70vh;padding:0;overflow:hidden}dialog#lab-terminal::backdrop{background:rgba(0,0,0,.6)}.terminal-header{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--muted)}.terminal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem}.terminal-body{padding:1rem;overflow-y:auto;max-height:calc(70vh - 80px);font-family:var(--mono);font-size:.82rem;line-height:1.7}.terminal-output{margin-bottom:.5rem}.terminal-output div{white-space:pre-wrap;word-break:break-word}.terminal-input-line{display:flex;gap:.5rem;align-items:center}.terminal-prompt{color:var(--pass);flex-shrink:0}.terminal-input{background:none;border:none;color:var(--text);font-family:var(--mono);font-size:.82rem;flex:1;outline:none;caret-color:var(--pass)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important}.cursor-blink{animation:none;opacity:1}.bar-track .bar-fail{width:var(--before) !important}.bar-track .bar-pass{width:var(--after) !important}.hero-terminal.is-animating .term-line,.term-line{opacity:1 !important}html{scroll-behavior:auto}}@media (max-width:759px){#site-nav{display:none;position:absolute;top:56px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;padding:.5rem 1rem}#site-nav.open{display:flex}#menu-toggle{display:block}.hero-grid{grid-template-columns:1fr;gap:2rem}.hero{padding-top:48px;padding-bottom:48px}section+section{margin-top:72px}footer{margin-top:72px}.project-body{grid-template-columns:1fr}.project-status{position:static;margin-bottom:.5rem}.bar-track{width:80px}.test-row summary{font-size:.82rem}.task-project{display:none}h2{font-size:1.5rem}.contact-email{font-size:1.1rem}.hero-terminal{font-size:.75rem}}@media (max-width:480px){.leader{display:none}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<header class="site-header">
+<div class="header-inner content">
+<a href="#top" class="brand">aditya.test</a>
+<nav id="site-nav" aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#contributions">Contributions</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="header-actions">
+<button id="bug-toggle" class="header-btn" aria-pressed="false" hidden>Show bugs</button>
+<button id="theme-toggle" class="header-btn" aria-label="Switch theme">◐</button>
+<button id="menu-toggle" class="header-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section id="top" class="hero content" aria-labelledby="hero-heading">
+<div class="hero-grid">
+<div>
+<span class="section-label">00 · index.test</span>
+<h1 id="hero-heading" data-text="Aditya Singh Rathore">Aditya Singh Rathore</h1>
+<a class="bug-label" data-bug="b" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/52" target="_blank" rel="noopener noreferrer">BUG · R60-T002 · fixed in PR #52</a>
+<p class="hero-subtitle">First-year B.Tech Computer Science student · Newton School of Technology × ADYPU, Pune</p>
+<p class="hero-desc">I fix real bugs in web pages, prove each fix with a browser test, and build interactive explainers for how AI models work.</p>
+<div class="hero-stats">
+<span>10 pull requests</span> ·
+<span>10 browser tests</span> ·
+<span>140 / 140 checks passing</span>
+</div>
+<div class="hero-actions">
+<a href="#contributions" class="btn-primary">Read the test report</a>
+<button id="hero-bug-btn" class="btn-secondary" aria-pressed="false">Show the bugs I fixed</button>
+</div>
+</div>
+<div class="hero-terminal" aria-label="Terminal output example">
+<div class="term-line"><span class="prompt">$</span> node tests/course/r60-t008.mjs</div>
+<div class="term-line" id="term-fail"><span class="term-fail">✗ before fix</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="term-fail">4/11 checks passed</span></div>
+<div class="term-line" id="term-pass"><span class="term-pass">✓ after fix</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="term-pass">11/11 checks passed</span></div>
+<div class="term-line"><span class="prompt">$</span> npm test</div>
+<div class="term-line"><span class="term-pass">✓ 10 passed · 140 / 140 checks</span></div>
+<span class="cursor-blink" aria-hidden="true"></span>
+</div>
+</div>
+</section>
+<section id="about" class="content" aria-labelledby="about-heading">
+<span class="section-label">01 · about.test</span>
+<h2 id="about-heading">About me</h2>
+<p class="about-text">I'm a first-year B.Tech Computer Science student at Newton School of Technology × Ajeenkya DY Patil University, Pune (2026–2030). My focus is front-end web development and browser testing: building web pages that work for everyone, including keyboard users, people who prefer reduced motion, and visitors on slow or offline connections. In the S&AI open-source course I worked on ten projects in a 200+ project repository, fixing real bugs such as an XSS vulnerability and broken keyboard navigation, and wrote an automated Playwright browser test for each change. I also build interactive, dependency-free web explainers of how language models work. I'm looking for a summer 2027 internship in front-end or QA/test engineering.</p>
+<p class="about-now">Now: first year at NST · open to summer 2027 internships (front-end / QA)</p>
+</section>
+<section id="skills" class="content" aria-labelledby="skills-heading">
+<span class="section-label">02 · skills.test</span>
+<h2 id="skills-heading">Skills</h2>
+<div class="skill-group">
+<div class="skill-group-label">Languages</div>
+<div class="skill-tags">
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/51" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #51">HTML</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/52" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #52">CSS</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/58" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #58">JavaScript</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/54" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #54">TypeScript</a>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-label">Frameworks &amp; libraries</div>
+<div class="skill-tags">
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/54" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #54">React</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/56" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #56">Tailwind CSS</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/55" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #55">Playwright (browser testing)</a>
+<a class="skill-tag" href="https://github.com/adityasr18/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer" data-tip="Proof: project repo">Canvas 2D API (3D projection, drag-to-rotate)</a>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-label">Tools</div>
+<div class="skill-tags">
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pulls?q=is%3Apr+author%3Aadityasr18" target="_blank" rel="noopener noreferrer" data-tip="Proof: all my PRs">Git &amp; GitHub (fork, branch, pull request)</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/57" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #57">Node.js</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/54" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #54">Vite</a>
+<a class="skill-tag" href="https://github.com/adityasr18/Perplexity-Explorer" target="_blank" rel="noopener noreferrer" data-tip="Proof: project repo">GitHub Pages (deployment)</a>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-label">AI / ML concepts</div>
+<div class="skill-tags">
+<a class="skill-tag" href="https://github.com/adityasr18/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer" data-tip="Proof: project repo">Tokens, embeddings &amp; self-attention</a>
+<a class="skill-tag" href="https://github.com/adityasr18/Perplexity-Explorer" target="_blank" rel="noopener noreferrer" data-tip="Proof: project repo">Softmax, probability &amp; perplexity</a>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-label">Practices</div>
+<div class="skill-tags">
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/59" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #59">Web accessibility (keyboard, focus, reduced motion)</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/58" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #58">Web security (XSS prevention)</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/52" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #52">Responsive design</a>
+<a class="skill-tag" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/60" target="_blank" rel="noopener noreferrer" data-tip="Proof: PR #60">Regression &amp; mutation testing</a>
+</div>
+</div>
+</section>
+<section id="contributions" class="content" aria-labelledby="contributions-heading">
+<span class="section-label">03 · contributions.test</span>
+<h2 id="contributions-heading">Test report: 10 fixes, 10 tests <span class="bug-badge-t010">SAFE SIGNAL 0/100</span></h2>
+<p class="contrib-intro">Repository: <a class="contrib-link link-grow" href="https://github.com/S-AI-Projects/100_days_100_web_project" target="_blank" rel="noopener noreferrer">S-AI-Projects/100_days_100_web_project</a></p>
+<p class="contrib-intro"><a class="contrib-link link-grow" href="https://github.com/S-AI-Projects/100_days_100_web_project/pulls?q=is%3Apr+author%3Aadityasr18" target="_blank" rel="noopener noreferrer">View all 10 of my pull requests ↗</a></p>
+<p class="contrib-note">Each change includes a Playwright test that fails on the original code and passes after the fix. Tools: Node.js, Playwright, Chromium. AI assistance was disclosed in every PR; I ran and verified every test myself.</p>
+<div class="contrib-controls">
+<div class="filter-chips" hidden>
+<button class="filter-chip" aria-pressed="true" data-filter="all">All</button>
+<button class="filter-chip" aria-pressed="false" data-filter="accessibility">Accessibility</button>
+<button class="filter-chip" aria-pressed="false" data-filter="security">Security</button>
+<button class="filter-chip" aria-pressed="false" data-filter="layout">Layout &amp; resilience</button>
+<button class="filter-chip" aria-pressed="false" data-filter="testing">Testing &amp; docs</button>
+<button class="filter-chip" aria-pressed="false" data-filter="react">React</button>
+</div>
+<span class="filter-count" aria-live="polite"></span>
+<button class="btn-run-tests" hidden>Run all tests</button>
+</div>
+<div style="position:relative">
+<a class="bug-label" data-bug="a" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/51" target="_blank" rel="noopener noreferrer" style="top:-2.5rem">BUG · R60-T001 · fixed in PR #51</a>
+</div>
+<div style="position:relative;display:inline-block">
+<a class="bug-label" data-bug="d" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/60" target="_blank" rel="noopener noreferrer" style="top:-2rem">BUG · R60-T010 · fixed in PR #60</a>
+</div>
+<ol class="test-list">
+<li>
+<details class="test-row" data-tags="accessibility">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T001</span>
+<span class="task-title">Keyboard access</span>
+<span class="task-project">ecommerce-website</span>
+<span class="bar-track" style="--before:50%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">9/18 → 18/18</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Turned the logo and category cards from clickable divs into real links; added a visible :focus-visible ring; added aria-labels; made the mobile menu open, take focus and close with Escape; wrote the missing filterByCategory() and scrollToFeatured() functions.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Keyboard users could not reach several controls, a global "outline: none" hid focus, and "View Trending" crashed with a ReferenceError.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/51" target="_blank" rel="noopener noreferrer">PR #51 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="layout">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T002</span>
+<span class="task-title">Layout at two widths</span>
+<span class="task-project">hft-liquidity-sandbox</span>
+<span class="bar-track" style="--before:32%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">7/22 → 22/22</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Rebuilt index.html, styles.css and app.js as single clean copies (each had its code pasted twice); added a phone layout below 700px; sized the canvas to its on-screen box.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>The page rendered twice, the script failed with a SyntaxError (blank chart, dead clicks), and on a 360px screen the metrics were cut off.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/52" target="_blank" rel="noopener noreferrer">PR #52 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/2" target="_blank" rel="noopener noreferrer">Issue #2 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row test-row-t003" data-tags="layout accessibility">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T003</span>
+<span class="task-title">Empty and error states</span>
+<span class="task-project">Escape_Room</span>
+<span class="bar-track" style="--before:50%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">6/12 → 12/12</span>
+</summary>
+<div class="test-body">
+<a class="bug-label" data-bug="c" href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/53" target="_blank" rel="noopener noreferrer">BUG · R60-T003 · fixed in PR #53</a>
+<div class="test-body-label">What I changed</div>
+<p>Dark fallback background, a status message and outlined, labelled clue spots when the scene image fails to load; a "NO COMMAND ENTERED" message for an empty command.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Without the image the page went white, the timer had 1.08:1 contrast (unreadable) and the game was unplayable; an empty command wrongly said "ACCESS DENIED".</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/53" target="_blank" rel="noopener noreferrer">PR #53 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/3" target="_blank" rel="noopener noreferrer">Issue #3 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="react">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T004</span>
+<span class="task-title">Repeat initialization</span>
+<span class="task-project">TodoList (React + TypeScript)</span>
+<span class="bar-track" style="--before:67%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">8/12 → 12/12</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Todo IDs now come from crypto.randomUUID() instead of Date.now(); repeated IDs in saved data are repaired on load.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Two todos added in the same millisecond got the same ID, so React saw duplicate keys and clicking one todo completed both.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/54" target="_blank" rel="noopener noreferrer">PR #54 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/4" target="_blank" rel="noopener noreferrer">Issue #4 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="testing">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T005</span>
+<span class="task-title">Deterministic browser tests</span>
+<span class="task-project">password_generator_pro</span>
+<span class="bar-track" style="--before:67%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">8/12 → 12/12</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>The test replaces randomness (seeded), the clock, the network and the clipboard with local fixtures; implemented the theme toggle; the copy button now handles a refused clipboard with feedback.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Real randomness gave a different password on every run, the theme button had no code at all, and a refused copy threw an uncaught error.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/55" target="_blank" rel="noopener noreferrer">PR #55 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/5" target="_blank" rel="noopener noreferrer">Issue #5 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="layout">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T006</span>
+<span class="task-title">Unsupported browser feature</span>
+<span class="task-project">dropdown_navbar</span>
+<span class="bar-track" style="--before:67%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">10/15 → 15/15</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>An @supports fallback for browsers without backdrop-filter; a clear fallback and notice when the Tailwind CDN cannot load; unique IDs for #grocery and #mobile.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Offline, the page threw "tailwind is not defined", opened all 7 menus and showed a 1262px icon.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/56" target="_blank" rel="noopener noreferrer">PR #56 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/6" target="_blank" rel="noopener noreferrer">Issue #6 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="testing">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T007</span>
+<span class="task-title">Tested walkthrough</span>
+<span class="task-project">Glassmorphism-Generator</span>
+<span class="bar-track" style="--before:0%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">0/5 → 13/13</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Replaced the broken README section with run instructions and an 8-step walkthrough table that the test reads and executes in a real browser.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>The README ended in an unclosed code block and never explained how to run the page; executable docs cannot silently go out of date.</p>
+<p style="color:var(--muted);font-size:.82rem;margin-top:.3rem">The before and after tests have different totals: the bar goes from 0% red to 100% green.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/57" target="_blank" rel="noopener noreferrer">PR #57 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/7" target="_blank" rel="noopener noreferrer">Issue #7 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="security">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T008</span>
+<span class="task-title">Safe text rendering (XSS fix)</span>
+<span class="task-project">ImageCompressor</span>
+<span class="bar-track" style="--before:36%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">4/11 → 11/11</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Uploaded file names in the queue list and pop-up messages are inserted with textContent instead of innerHTML.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>A file named with HTML in it was parsed as code, and its hidden script actually ran: a cross-site scripting (XSS) bug.</p>
+<div class="xss-demo">
+<label for="xss-input">Try a file name with HTML in it</label>
+<input id="xss-input" class="xss-input" type="text" value='&lt;img src=x onerror=alert(1)&gt;.png'>
+<div class="xss-output">Shown as: <span id="xss-output">&lt;img src=x onerror=alert(1)&gt;.png</span></div>
+<p class="xss-caption">This is the fix: file names are shown as text, never run as code.</p>
+</div>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/58" target="_blank" rel="noopener noreferrer">PR #58 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/8" target="_blank" rel="noopener noreferrer">Issue #8 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="accessibility">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T009</span>
+<span class="task-title">Motion and focus preferences</span>
+<span class="task-project">Stydy-Sync</span>
+<span class="bar-track" style="--before:47%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">7/15 → 15/15</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>A prefers-reduced-motion block (no smooth scroll, no hover movement); a visible focus ring on the email field; scroll-padding-top so the sticky header never covers the focused element.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>Reduced-motion settings were ignored, the email field's focus cue had 1.15:1 contrast, and Shift+Tab hid focused items under the header.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/59" target="_blank" rel="noopener noreferrer">PR #59 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/9" target="_blank" rel="noopener noreferrer">Issue #9 ↗</a>
+</div>
+</div>
+</details>
+</li>
+<li>
+<details class="test-row" data-tags="testing">
+<summary>
+<span class="chevron">›</span>
+<span class="pass-pill">PASS</span>
+<span class="task-id">R60-T010</span>
+<span class="task-title">Catch a UI regression</span>
+<span class="task-project">CyberPulse-AI</span>
+<span class="bar-track" style="--before:60%;--after:100%"><span class="bar-fail"></span><span class="bar-pass"></span></span>
+<span class="task-score">6/10 → 10/10</span>
+</summary>
+<div class="test-body">
+<div class="test-body-label">What I changed</div>
+<p>Added the CSS rule ".result-grid[hidden] { display: none }"; replaced a README that described a different project; the test deliberately breaks the page twice (a submit-binding typo, a removed style rule) to prove it catches both.</p>
+<div class="test-body-label">Why (technical rationale)</div>
+<p>The page showed "SAFE SIGNAL 0/100" before anything had been scanned, a misleading verdict.</p>
+<div class="test-body-label">Links</div>
+<div class="test-body-links">
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pull/60" target="_blank" rel="noopener noreferrer">PR #60 ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/issues/10" target="_blank" rel="noopener noreferrer">Issue #10 ↗</a>
+</div>
+</div>
+</details>
+</li>
+</ol>
+<p class="contrib-summary"><span class="highlight">10 / 10 tests passing</span> · <span class="highlight">140 / 140 checks</span></p>
+</section>
+<section id="projects" class="content" aria-labelledby="projects-heading">
+<span class="section-label">04 · projects.test</span>
+<h2 id="projects-heading">Projects</h2>
+<div class="project-card">
+<span class="project-label">PROJECT 01</span>
+<span class="project-status">✓ live</span>
+<h3 class="project-name">LLM Pipeline Explorer</h3>
+<div class="project-date">November 2026</div>
+<div class="project-body">
+<div class="project-block">
+<div class="project-block-label">Problem</div>
+<p>Words like "python", "apple" and "bug" mean different things in different sentences. Explanations of embeddings and self-attention are usually equations or static diagrams, which makes it hard for beginners to see how context changes a word's meaning inside a language model.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Solution / architecture</div>
+<p>A single-page interactive explainer that runs the whole pipeline live as you type: text → tokens → static embeddings → contextual self-attention → 3D meaning space → next-token prediction. A tokenizer lowercases and splits the text; each word gets a 4-dimensional meaning vector from a built-in 29-word vocabulary (Animal, Food, Tech, Grammar), with a stable hash-based fallback for unknown words. Self-attention compares every token with every other using cosine similarity and blends each vector 60% with itself and 40% with its context, so "python" moves towards Animal in "python snake in jungle" and towards Tech in "write python code script". A hand-written 3D projection on an HTML canvas draws the tokens, the sentence vector and an attention-shift trail (drag to rotate, auto-rotate, reset view). Cosine similarity ranks the closest words, and softmax turns scores into next-token probabilities with an "Append top word" button. Five presets show context shifts. Zero external dependencies, one file.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Tech stack</div>
+<div class="tech-pills">
+<span class="tech-pill">HTML</span>
+<span class="tech-pill">CSS</span>
+<span class="tech-pill">JavaScript</span>
+<span class="tech-pill">Canvas 2D API</span>
+<span class="tech-pill">GitHub Pages</span>
+</div>
+</div>
+<div class="project-block">
+<div class="project-block-label">My role</div>
+<p>Solo project. I built, tested and published it.</p>
+</div>
+<div class="project-block" style="grid-column:1/-1">
+<div class="project-block-label">Links</div>
+<div class="project-links">
+<a href="https://github.com/adityasr18/LLM-Pipeline-Explorer" target="_blank" rel="noopener noreferrer">Repository (with README) ↗</a>
+<a href="https://adityasr18.github.io/LLM-Pipeline-Explorer/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+</div>
+</div>
+</div>
+</div>
+<div class="project-card">
+<span class="project-label">PROJECT 02</span>
+<span class="project-status">✓ live</span>
+<h3 class="project-name">Perplexity Explorer</h3>
+<div class="project-date">November 2026</div>
+<div class="project-body">
+<div class="project-block">
+<div class="project-block-label">Problem</div>
+<p>Perplexity, the number used to measure how "surprised" a language model is by a sentence, is usually shown only as a formula. It is hard to see how each token's probability turns into one score, or why a scrambled sentence scores worse than a natural one.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Solution / architecture</div>
+<p>A single-page interactive explainer in four steps. (1) Type a sentence or pick a sample ("I love Python", "Python love I", "The capital of France is Paris"). (2) The sentence is tokenized and each token gets a probability from a small built-in deterministic scoring model that rewards natural word order; perplexity is then calculated step by step, overflow-safe with logarithms: exp(average of −ln P). (3) The top next-token candidates are shown as probability bars using a numerically stable softmax. (4) "Try it by hand" lets you edit token probabilities, add tokens, or use presets ("All 1/8", "One surprising word") to see how one unlikely token makes perplexity jump. Results are instant with no network calls; user text is HTML-escaped before display and an empty sentence shows a clear error. The probabilities are simulated (not from a trained model), and the perplexity maths is exact.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Tech stack</div>
+<div class="tech-pills">
+<span class="tech-pill">HTML</span>
+<span class="tech-pill">CSS</span>
+<span class="tech-pill">JavaScript</span>
+<span class="tech-pill">Canvas 2D API</span>
+<span class="tech-pill">GitHub Pages</span>
+</div>
+</div>
+<div class="project-block">
+<div class="project-block-label">My role</div>
+<p>Solo project. I built, tested and published it.</p>
+</div>
+<div class="project-block" style="grid-column:1/-1">
+<div class="project-block-label">Links</div>
+<div class="project-links">
+<a href="https://github.com/adityasr18/Perplexity-Explorer" target="_blank" rel="noopener noreferrer">Repository (with README) ↗</a>
+<a href="https://adityasr18.github.io/Perplexity-Explorer/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+</div>
+</div>
+</div>
+</div>
+<div class="project-card">
+<span class="project-label">PROJECT 03</span>
+<span class="project-status">✓ 10/10 tests</span>
+<h3 class="project-name">Regression test harness for 10 web projects</h3>
+<div class="project-date">November 2026</div>
+<div class="project-body">
+<div class="project-block">
+<div class="project-block-label">Problem</div>
+<p>Ten student web projects in the S&AI repository had real bugs (keyboard access, broken layouts, an XSS hole, missing error states, unpredictable randomness) and no automated tests. Without tests, a fix cannot be proven, and a later change can silently break it again.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Solution / architecture</div>
+<p>A small Node.js test package in tests/course/ with one script per task (r60-t001.mjs to r60-t010.mjs). Each script starts a local static server (or the app's own Vite dev server for the React task), opens a fresh Chromium browser context with Playwright, and replaces anything unpredictable (network, fonts, randomness, clock, clipboard) with local fixtures. It runs named checks, saves a results JSON file and screenshots as evidence, and exits with code 1 if any check fails. Every test was run on the original code (fails) and on the fixed code (passes). The last test also deliberately breaks the page twice (mutation testing) to prove it catches regressions. The Playwright version is pinned with a lockfile so results are the same on any machine.</p>
+</div>
+<div class="project-block">
+<div class="project-block-label">Tech stack</div>
+<div class="tech-pills">
+<span class="tech-pill">Node.js</span>
+<span class="tech-pill">Playwright 1.63</span>
+<span class="tech-pill">Chromium</span>
+<span class="tech-pill">JavaScript (ES modules)</span>
+<span class="tech-pill">JSON</span>
+</div>
+</div>
+<div class="project-block">
+<div class="project-block-label">My role</div>
+<p>Solo. I wrote, ran and verified all ten test scripts on my Mac and recorded before/after results for each pull request (AI assistance disclosed in every PR).</p>
+</div>
+<div class="project-block" style="grid-column:1/-1">
+<div class="project-block-label">Links</div>
+<div class="project-links">
+<a href="https://github.com/adityasr18/100_days_100_web_project/tree/student/e26b07f0788/R60-T010/tests/course" target="_blank" rel="noopener noreferrer">Repository (test code) ↗</a>
+<a href="https://github.com/adityasr18/100_days_100_web_project/blob/student/e26b07f0788/R60-T010/public/CyberPulse-AI/README.md" target="_blank" rel="noopener noreferrer">Documentation (README) ↗</a>
+<a href="https://github.com/S-AI-Projects/100_days_100_web_project/pulls?q=is%3Apr+author%3Aadityasr18" target="_blank" rel="noopener noreferrer">All 10 pull requests ↗</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="education" class="content" aria-labelledby="education-heading">
+<span class="section-label">05 · education.test</span>
+<h2 id="education-heading">Education &amp; achievements</h2>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-title">B.Tech Computer Science</div>
+<div class="timeline-meta">Newton School of Technology × Ajeenkya DY Patil University (ADYPU), Pune · 2026 – 2030 · Expected graduation: 2030</div>
+</div>
+</div>
+<div class="achievement-item">
+<h3 class="achievement-title">S&AI Open-Source Project</h3>
+<p style="color:var(--muted);font-size:.88rem;margin-bottom:.3rem">System and AI Essentials course: 10 pull requests submitted, each with a fix and an automated browser test · November 2026</p>
+<a class="verify-link" href="https://github.com/S-AI-Projects/100_days_100_web_project/pulls?q=is%3Apr+author%3Aadityasr18" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+</div>
+</section>
+<section id="contact" class="content" aria-labelledby="contact-heading">
+<span class="section-label">06 · contact.test</span>
+<h2 id="contact-heading">Contact</h2>
+<p class="contact-line">Open to summer 2027 internships in front-end or QA/test engineering.</p>
+<div style="margin-bottom:1.5rem">
+<a class="contact-email link-grow" href="mailto:adityasr18@gmail.com">adityasr18@gmail.com</a>
+<button class="btn-copy" id="copy-email" aria-label="Copy email address">Copy</button>
+<span class="copy-status" id="copy-status" aria-live="polite"></span>
+</div>
+<div class="social-row">
+<a href="https://github.com/adityasr18" target="_blank" rel="noopener noreferrer">
+<span>github.com/adityasr18</span>
+<span class="social-arrow">↗</span>
+</a>
+</div>
+<div class="social-row">
+<a href="https://www.linkedin.com/in/aditya-rathore-238204452/" target="_blank" rel="noopener noreferrer">
+<span>linkedin.com/in/aditya-rathore</span>
+<span class="social-arrow">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-inner">
+<p class="footer-main">Aditya Singh Rathore · 2026</p>
+<div class="footer-meta">
+<span>Hand-built in one HTML file · under 60 KB · last updated November 2026 · Press ` to open the lab terminal</span>
+<button class="btn-terminal" id="btn-footer-terminal">>_ lab terminal</button>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+'use strict';
+var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', function () {
+var html = document.documentElement;
+var current = html.getAttribute('data-theme');
+var next = current === 'light' ? 'dark' : 'light';
+html.setAttribute('data-theme', next);
+try { localStorage.setItem('theme', next); } catch (e) {}
+});
+var menuBtn = document.getElementById('menu-toggle');
+var nav = document.getElementById('site-nav');
+function closeMenu() {
+nav.classList.remove('open');
+menuBtn.setAttribute('aria-expanded', 'false');
+}
+menuBtn.addEventListener('click', function () {
+var isOpen = nav.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && nav.classList.contains('open')) {
+closeMenu();
+menuBtn.focus();
+}
+});
+document.addEventListener('click', function (e) {
+if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== menuBtn) {
+closeMenu();
+}
+});
+nav.querySelectorAll('a').forEach(function (link) {
+link.addEventListener('click', closeMenu);
+});
+var progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', function () {
+var scrollTop = document.documentElement.scrollTop;
+var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+var progress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+progressBar.style.transform = 'scaleX(' + progress + ')';
+}, { passive: true });
+var navLinks = nav.querySelectorAll('a');
+var sections = document.querySelectorAll('section[id]');
+var navObserver = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+navLinks.forEach(function (link) {
+var isMatch = link.getAttribute('href') === '#' + entry.target.id;
+if (isMatch) {
+link.setAttribute('aria-current', 'true');
+} else {
+link.removeAttribute('aria-current');
+}
+});
+}
+});
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(function (section) { navObserver.observe(section); });
+var barTracks = document.querySelectorAll('.bar-track');
+var barObserver = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('animated');
+barObserver.unobserve(entry.target);
+}
+});
+}, { threshold: 0.5 });
+barTracks.forEach(function (track) { barObserver.observe(track); });
+var filterChips = document.querySelector('.filter-chips');
+var runTestsBtn = document.querySelector('.btn-run-tests');
+var filterCount = document.querySelector('.filter-count');
+if (filterChips) filterChips.removeAttribute('hidden');
+if (runTestsBtn) runTestsBtn.removeAttribute('hidden');
+var chips = document.querySelectorAll('.filter-chip');
+var testRows = document.querySelectorAll('.test-row');
+function updateFilter(tag) {
+var shown = 0;
+testRows.forEach(function (row) {
+var tags = row.getAttribute('data-tags') || '';
+var match = tag === 'all' || tags.indexOf(tag) !== -1;
+row.closest('li').style.display = match ? '' : 'none';
+if (match) shown++;
+});
+filterCount.textContent = tag === 'all' ? '' : 'Showing ' + shown + ' of 10';
+chips.forEach(function (chip) {
+chip.setAttribute('aria-pressed', chip.getAttribute('data-filter') === tag ? 'true' : 'false');
+});
+}
+chips.forEach(function (chip) {
+chip.addEventListener('click', function () {
+updateFilter(chip.getAttribute('data-filter'));
+});
+});
+if (runTestsBtn) {
+runTestsBtn.addEventListener('click', function () {
+barTracks.forEach(function (track) {
+track.classList.remove('animated');
+});
+barTracks.forEach(function (track, i) {
+setTimeout(function () {
+track.classList.add('animated');
+}, reducedMotion ? 0 : i * 150);
+});
+var delay = reducedMotion ? 50 : barTracks.length * 150 + 700;
+setTimeout(function () {
+runTestsBtn.textContent = '10 / 10 passing · 140 / 140 checks';
+runTestsBtn.style.background = 'var(--pass)';
+runTestsBtn.style.color = '#000';
+setTimeout(function () {
+runTestsBtn.textContent = 'Run all tests';
+runTestsBtn.style.background = '';
+runTestsBtn.style.color = '';
+}, 2000);
+}, delay);
+});
+}
+var xssInput = document.getElementById('xss-input');
+var xssOutput = document.getElementById('xss-output');
+if (xssInput && xssOutput) {
+xssInput.addEventListener('input', function () {
+xssOutput.textContent = xssInput.value;
+});
+}
+var copyBtn = document.getElementById('copy-email');
+var copyStatus = document.getElementById('copy-status');
+if (copyBtn) {
+copyBtn.addEventListener('click', function () {
+var email = 'adityasr18@gmail.com';
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(email).then(function () {
+copyStatus.textContent = 'Copied!';
+setTimeout(function () { copyStatus.textContent = ''; }, 2000);
+}).catch(function () {
+fallbackCopy(email);
+});
+} else {
+fallbackCopy(email);
+}
+});
+}
+function fallbackCopy(text) {
+var el = document.querySelector('.contact-email');
+if (el) {
+var range = document.createRange();
+range.selectNodeContents(el);
+var sel = window.getSelection();
+sel.removeAllRanges();
+sel.addRange(range);
+}
+var isMac = navigator.platform && navigator.platform.indexOf('Mac') !== -1;
+copyStatus.textContent = 'Press ' + (isMac ? 'Cmd' : 'Ctrl') + '+C';
+setTimeout(function () { copyStatus.textContent = ''; }, 3000);
+}
+var bugToggle = document.getElementById('bug-toggle');
+var heroBugBtn = document.getElementById('hero-bug-btn');
+var html = document.documentElement;
+var bugBarEl = null;
+var bugBarStatus = null;
+var bugActive = false;
+var bugs = ['a', 'b', 'c', 'd'];
+bugToggle.removeAttribute('hidden');
+bugBarEl = document.createElement('div');
+bugBarEl.id = 'bug-bar';
+bugBarEl.innerHTML = '<span id="bug-bar-status">Bug mode · 4 bugs reintroduced</span>' +
+'<button class="bug-bar-fix">Run tests &amp; fix</button>' +
+'<button class="bug-bar-exit">Exit</button>';
+document.body.appendChild(bugBarEl);
+bugBarStatus = document.getElementById('bug-bar-status');
+function toggleBugMode(forceOff) {
+if (forceOff || bugActive) {
+bugs.forEach(function (b) { html.classList.remove('bug-' + b); });
+html.classList.remove('bug-mode');
+bugBarEl.classList.remove('visible');
+bugActive = false;
+bugToggle.setAttribute('aria-pressed', 'false');
+bugToggle.textContent = 'Show bugs';
+heroBugBtn.setAttribute('aria-pressed', 'false');
+document.querySelectorAll('.bug-label').forEach(function (label) {
+label.classList.remove('fixed');
+var bug = label.getAttribute('data-bug');
+var prMap = { a: '#51', b: '#52', c: '#53', d: '#60' };
+var tMap = { a: 'T001', b: 'T002', c: 'T003', d: 'T010' };
+label.textContent = 'BUG · R60-' + tMap[bug] + ' · fixed in PR ' + prMap[bug];
+});
+} else {
+html.classList.add('bug-mode');
+bugs.forEach(function (b) { html.classList.add('bug-' + b); });
+bugBarEl.classList.add('visible');
+bugBarStatus.textContent = 'Bug mode · 4 bugs reintroduced';
+bugActive = true;
+bugToggle.setAttribute('aria-pressed', 'true');
+bugToggle.textContent = 'Hide bugs';
+heroBugBtn.setAttribute('aria-pressed', 'true');
+}
+}
+bugToggle.addEventListener('click', function () { toggleBugMode(); });
+heroBugBtn.addEventListener('click', function () { toggleBugMode(); });
+bugBarEl.querySelector('.bug-bar-fix').addEventListener('click', function () {
+var tMap = { a: 'T001', b: 'T002', c: 'T003', d: 'T010' };
+var delay = reducedMotion ? 0 : 300;
+bugs.forEach(function (bug, i) {
+setTimeout(function () {
+html.classList.remove('bug-' + bug);
+var label = document.querySelector('.bug-label[data-bug="' + bug + '"]');
+if (label) {
+label.classList.add('fixed');
+label.textContent = 'PASS · R60-' + tMap[bug];
+}
+bugBarStatus.textContent = (i + 1) + ' of 4 fixed';
+if (i === bugs.length - 1) {
+setTimeout(function () {
+bugBarStatus.textContent = 'All tests passing ✓';
+setTimeout(function () {
+toggleBugMode(true);
+}, reducedMotion ? 50 : 2000);
+}, delay);
+}
+}, i * delay);
+});
+});
+bugBarEl.querySelector('.bug-bar-exit').addEventListener('click', function () {
+toggleBugMode(true);
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && bugActive) {
+toggleBugMode(true);
+}
+});
+var terminalDialog = document.createElement('dialog');
+terminalDialog.id = 'lab-terminal';
+terminalDialog.innerHTML =
+'<div class="terminal-header"><span>lab terminal</span><button class="terminal-close" aria-label="Close terminal">✕</button></div>' +
+'<div class="terminal-body">' +
+'<div class="terminal-output" id="term-output"></div>' +
+'<div class="terminal-input-line"><span class="terminal-prompt">aditya@bug-lab:~$</span><input class="terminal-input" id="term-input" type="text" aria-label="Terminal command" autocomplete="off" spellcheck="false"></div>' +
+'</div>';
+document.body.appendChild(terminalDialog);
+var termOutput = document.getElementById('term-output');
+var termInput = document.getElementById('term-input');
+var termOpener = null;
+var cmdHistory = [];
+var historyIdx = -1;
+function termPrint(text, color) {
+var div = document.createElement('div');
+div.textContent = text;
+if (color) div.style.color = color;
+termOutput.appendChild(div);
+termOutput.parentElement.scrollTop = termOutput.parentElement.scrollHeight;
+}
+function openTerminal(opener) {
+termOpener = opener || document.body;
+terminalDialog.showModal();
+termInput.focus();
+}
+function closeTerminal() {
+terminalDialog.close();
+if (termOpener && termOpener.focus) termOpener.focus();
+}
+terminalDialog.querySelector('.terminal-close').addEventListener('click', closeTerminal);
+terminalDialog.addEventListener('cancel', function (e) {
+e.preventDefault();
+closeTerminal();
+});
+var aboutText = "I'm a first-year B.Tech Computer Science student at Newton School of Technology × Ajeenkya DY Patil University, Pune (2026–2030). My focus is front-end web development and browser testing.";
+var skillsText = "Languages: HTML, CSS, JavaScript, TypeScript\nFrameworks: React, Tailwind CSS, Playwright, Canvas 2D API\nTools: Git & GitHub, Node.js, Vite, GitHub Pages\nAI/ML: Tokens/embeddings/self-attention, Softmax/probability/perplexity\nPractices: Accessibility, XSS prevention, Responsive design, Regression testing";
+var testsText = "PASS  R60-T001  keyboard access ............ 18/18\nPASS  R60-T002  layout at two widths ....... 22/22\nPASS  R60-T003  empty and error states ..... 12/12\nPASS  R60-T004  repeat initialization ...... 12/12\nPASS  R60-T005  deterministic tests ........ 12/12\nPASS  R60-T006  unsupported feature ........ 15/15\nPASS  R60-T007  tested walkthrough ......... 13/13\nPASS  R60-T008  safe text rendering (XSS) .. 11/11\nPASS  R60-T009  motion & focus ............. 15/15\nPASS  R60-T010  catch a regression ......... 10/10\nTests: 10 passed, 10 total · Checks: 140 passed";
+var projectsText = "01  LLM Pipeline Explorer     https://github.com/adityasr18/LLM-Pipeline-Explorer\n02  Perplexity Explorer        https://github.com/adityasr18/Perplexity-Explorer\n03  Regression test harness    https://github.com/adityasr18/100_days_100_web_project/tree/student/e26b07f0788/R60-T010/tests/course";
+var contactText = "Email:    adityasr18@gmail.com\nGitHub:   https://github.com/adityasr18\nLinkedIn: https://www.linkedin.com/in/aditya-rathore-238204452/";
+var helpText = "help      — this list\nabout     — about me\nskills    — skill names by category\ntests     — the 10 PASS lines + totals\nprojects  — the three projects with repo links\ndemo <1-2> — open live demo in new tab\npr <1-10> — print task info and open PR\nbugs      — toggle Bug Mode\ntheme     — toggle light/dark\ncontact   — email, GitHub, LinkedIn\nclear     — clear output";
+var prData = [
+{ id: 'R60-T001', title: 'Keyboard access', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/51' },
+{ id: 'R60-T002', title: 'Layout at two widths', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/52' },
+{ id: 'R60-T003', title: 'Empty and error states', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/53' },
+{ id: 'R60-T004', title: 'Repeat initialization', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/54' },
+{ id: 'R60-T005', title: 'Deterministic browser tests', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/55' },
+{ id: 'R60-T006', title: 'Unsupported browser feature', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/56' },
+{ id: 'R60-T007', title: 'Tested walkthrough', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/57' },
+{ id: 'R60-T008', title: 'Safe text rendering (XSS fix)', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/58' },
+{ id: 'R60-T009', title: 'Motion and focus preferences', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/59' },
+{ id: 'R60-T010', title: 'Catch a UI regression', url: 'https://github.com/S-AI-Projects/100_days_100_web_project/pull/60' }
+];
+var demoUrls = [
+'https://adityasr18.github.io/LLM-Pipeline-Explorer/',
+'https://adityasr18.github.io/Perplexity-Explorer/'
+];
+function runCommand(cmd) {
+var trimmed = cmd.trim().toLowerCase();
+var parts = trimmed.split(/\s+/);
+var base = parts[0];
+var arg = parts[1];
+termPrint('aditya@bug-lab:~$ ' + cmd);
+if (!trimmed) return;
+switch (base) {
+case 'help':
+termPrint(helpText);
+break;
+case 'about':
+termPrint(aboutText);
+break;
+case 'skills':
+termPrint(skillsText);
+break;
+case 'tests':
+termPrint(testsText);
+break;
+case 'projects':
+termPrint(projectsText);
+break;
+case 'demo':
+var demoNum = parseInt(arg);
+if (demoNum >= 1 && demoNum <= 2) {
+termPrint('Opening demo ' + demoNum + '...');
+window.open(demoUrls[demoNum - 1], '_blank', 'noopener,noreferrer');
+} else {
+termPrint('Usage: demo <1-2>');
+}
+break;
+case 'pr':
+var prNum = parseInt(arg);
+if (prNum >= 1 && prNum <= 10) {
+var pr = prData[prNum - 1];
+termPrint(pr.id + ' — ' + pr.title);
+window.open(pr.url, '_blank', 'noopener,noreferrer');
+} else {
+termPrint('Usage: pr <1-10>');
+}
+break;
+case 'bugs':
+toggleBugMode();
+closeTerminal();
+break;
+case 'theme':
+themeBtn.click();
+termPrint('Theme toggled.');
+break;
+case 'contact':
+termPrint(contactText);
+break;
+case 'clear':
+termOutput.innerHTML = '';
+break;
+default:
+termPrint('command not found: ' + trimmed + ' — type help');
+}
+}
+termInput.addEventListener('keydown', function (e) {
+if (e.key === 'Enter') {
+var val = termInput.value;
+if (val.trim()) {
+cmdHistory.push(val);
+historyIdx = cmdHistory.length;
+}
+runCommand(val);
+termInput.value = '';
+} else if (e.key === 'ArrowUp') {
+e.preventDefault();
+if (historyIdx > 0) {
+historyIdx--;
+termInput.value = cmdHistory[historyIdx];
+}
+} else if (e.key === 'ArrowDown') {
+e.preventDefault();
+if (historyIdx < cmdHistory.length - 1) {
+historyIdx++;
+termInput.value = cmdHistory[historyIdx];
+} else {
+historyIdx = cmdHistory.length;
+termInput.value = '';
+}
+}
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === '`' && !terminalDialog.open) {
+var tag = document.activeElement.tagName;
+if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !document.activeElement.isContentEditable) {
+e.preventDefault();
+openTerminal(document.activeElement);
+}
+}
+});
+document.getElementById('btn-footer-terminal').addEventListener('click', function () {
+openTerminal(this);
+});
+var heroTerminal = document.querySelector('.hero-terminal');
+if (heroTerminal && !reducedMotion) {
+var lines = heroTerminal.querySelectorAll('.term-line');
+heroTerminal.classList.add('is-animating');
+lines.forEach(function (line, i) {
+setTimeout(function () { line.classList.add('visible'); }, 300 + i * 250);
+});
+}
+})();
+</script>
+</body>
+</html>
